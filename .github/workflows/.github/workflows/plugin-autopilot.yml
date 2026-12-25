@@ -1,0 +1,33 @@
+
+name: ChatGPT & Codex Plugin Autopilot
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  autopilot:
+    name: Analyze AI Agent Workflows
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Plugin Autopilot
+        id: autopilot
+        uses: imMamdouhaboammar/chatgpt-codex-plugin-autopilot@v2.2.0
+        with:
+          path: '.'
+          action: 'analyze'
+          output-dir: 'dist'
+          fail-on-error: 'true'
+          summary: 'true'
+
+      - name: Show analysis results
+        run: |
+          echo "Analysis successful: ${{ steps.autopilot.outputs.ok }}"
+          echo "Architecture: ${{ steps.autopilot.outputs.architecture }}"
+          echo "Skills found: ${{ steps.autopilot.outputs.skills-count }}"
